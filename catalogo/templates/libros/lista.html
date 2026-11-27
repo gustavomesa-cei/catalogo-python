@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+    <h2>Catálogo General <a href="/libro/nuevo/" class="btn btn-primary">+</a></h2>
+    
+        {% if libros|length == 0 %}
+            <p>No hay libros en el catálogo.</p>
+        {% else %}
+            <table>
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Año</th>
+                    <th>Acciones</th>
+                </tr>
+                {% for elemento in libros %}
+                <tr>
+                    <td>{{ elemento.titulo }}</td>
+                    <td class="text-center">{{ elemento.autor }}</td>
+                    <td class="text-center">{{ elemento.anio }}</td>
+                    <td class="text-center">
+                        <a href="/libro/{{ elemento.id }}/">👁</a>
+                        <a href="/libro/{{ elemento.id }}/editar/">✏️</a>
+                        <a href="/libro/{{ elemento.id }}/borrar/">🗑️</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            <p class="text-center">Hay {{ libros|length }} libros en el catálogo.</p>
+        {% endif %}
+{% endblock %}
