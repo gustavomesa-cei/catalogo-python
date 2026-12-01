@@ -1,6 +1,11 @@
 {% extends 'base.html' %}
 {% block contenido_dinamico %}
-    <h2>Catálogo General <a href="/libro/nuevo/" class="btn btn-primary">+</a></h2>
+    <h2>    
+        Catálogo General  
+        {% if perms.catalogo.add_libro %}
+            <a href="/libro/nuevo/" class="btn btn-primary">+</a>
+        {% endif %}
+    </h2>
     
         {% if libros|length == 0 %}
             <p>No hay libros en el catálogo.</p>
@@ -19,8 +24,13 @@
                     <td class="text-center">{{ elemento.anio }}</td>
                     <td class="text-center">
                         <a href="/libro/{{ elemento.id }}/">👁</a>
-                        <a href="/libro/{{ elemento.id }}/editar/">✏️</a>
-                        <a href="/libro/{{ elemento.id }}/borrar/">🗑️</a>
+                        {% if perms.catalogo.change_libro %}
+                            <a href="/libro/{{ elemento.id }}/editar/">✏️</a>
+                        {% endif %}
+
+                        {% if perms.catalogo.delete_libro %}
+                            <a href="/libro/{{ elemento.id }}/borrar/">🗑️</a>
+                        {% endif %}
                     </td>
                 </tr>
                 {% endfor %}

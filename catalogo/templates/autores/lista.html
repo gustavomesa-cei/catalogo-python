@@ -1,26 +1,34 @@
 {% extends 'base.html' %}
 {% block contenido_dinamico %}
-    <h2>Catálogo General <a href="/autor/nuevo/" class="btn btn-primary">+</a></h2>
-    
-        {% if autores|length == 0 %}
-            <p>No hay autores en el catálogo.</p>
-        {% else %}
-            <table>
-                <tr>
-                    <th>Nombre</th>
-                    <th>Acciones</th>
-                </tr>
-                {% for elemento in autores %}
-                <tr>
-                    <td>{{ elemento.nombre }}</td>
-                    <td class="text-center">
-                        <a href="/autor/{{ elemento.id }}/">👁</a>
-                        <a href="/autor/{{ elemento.id }}/editar/">✏️</a>
-                        <a href="/autor/{{ elemento.id }}/borrar/">🗑️</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </table>
-            <p class="text-center">Hay {{ autores|length }} autores en el catálogo.</p>
+    <h2>Catálogo General
+        {% if perms.catalogo.add_autor %}
+            <a href="/autor/nuevo/" class="btn btn-primary">+</a>
         {% endif %}
+    </h2>
+    
+    {% if autores|length == 0 %}
+        <p>No hay autores en el catálogo.</p>
+    {% else %}
+        <table>
+            <tr>
+                <th>Nombre</th>
+                <th>Acciones</th>
+            </tr>
+            {% for elemento in autores %}
+            <tr>
+                <td>{{ elemento.nombre }}</td>
+                <td class="text-center">
+                    <a href="/autor/{{ elemento.id }}/">👁</a>
+                    {% if perms.catalogo.change_autor %}
+                        <a href="/autor/{{ elemento.id }}/editar/">✏️</a>
+                    {% endif %}
+                    {% if perms.catalogo.delete_autor %}
+                        <a href="/autor/{{ elemento.id }}/borrar/">🗑️</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <p class="text-center">Hay {{ autores|length }} autores en el catálogo.</p>
+    {% endif %}
 {% endblock %}

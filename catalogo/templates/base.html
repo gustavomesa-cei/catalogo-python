@@ -13,8 +13,22 @@
                 <li><a href="/libros/">Libros</a></li>
                 <li><a href="/autores/">Autores</a></li>
                 <li><a href="/categorias/">Categorías</a></li>
+                {% if user.is_authenticated %}
+                    <li>
+                        <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit">Cerrar sesión</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
+                    <li><a href="{% url 'registro' %}">Registrarse</a></li>
+                {% endif %}
             </ul>
         </nav>
+        {% if user.is_authenticated %}
+            Hola, {{ user.username }}!
+        {% endif %}
     </header>
     <main>
         <!-- AQUÍ INYECTAMOS UN AGUJERO NEGRO QUE RELLENARÁN OTROS ARCHIVOS HTML -->
